@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ReasonX AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <style>
+    body {
+      margin: 0;
+      background: #0a0a0a;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    #loader {
+      position: fixed;
+      width: 100%;
+      height: 100vh;
+      background: #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .logo {
+      font-size: 40px;
+      letter-spacing: 3px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { opacity: 0.3; }
+      to { opacity: 1; text-shadow: 0 0 20px #00f0ff; }
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      background: linear-gradient(90deg, #00f0ff, #8a2be2);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      opacity: 0.7;
+      margin: 10px 0 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      background: #00f0ff;
+      color: black;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .chat-container {
+      display: none;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    #chat p {
+      background: #1a1a1a;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .input-box {
+      display: flex;
+      margin-top: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    .send-btn {
+      margin-left: 10px;
+    }
+  </style></head><body>  <div id="loader">
+    <div class="logo">ReasonX</div>
+  </div>  <section class="hero" id="hero">
+    <h1>Control Your Mind</h1>
+    <p>Talk to AI that understands your thoughts</p>
+    <button onclick="enterChat()">Start Chat</button>
+  </section>  <div class="chat-container" id="chatUI">
+    <div id="chat"></div><div class="input-box">
+  <input id="msg" placeholder="Ask anything...">
+  <button class="send-btn" onclick="sendMsg()">➤</button>
+</div>
+
+  </div>  <script>
+    window.onload = () => {
+      setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+      }, 2000);
+    };
+
+    function enterChat() {
+      document.getElementById("hero").style.display = "none";
+      document.getElementById("chatUI").style.display = "block";
+    }
+
+    async function sendMsg() {
+      let msg = document.getElementById("msg").value;
+      if (!msg) return;
+
+      let chatBox = document.getElementById("chat");
+
+      chatBox.innerHTML += "<p><b>You:</b> " + msg + "</p>";
+
+      let reply = "Thinking... 🤖";
+
+      chatBox.innerHTML += "<p><b>AI:</b> " + reply + "</p>";
+
+      document.getElementById("msg").value = "";
+    }
+  </script></body>
+</html>
